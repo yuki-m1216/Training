@@ -32,5 +32,9 @@ find build -type d -name '__pycache__' -exec rm -rf {} +
 # POSIX 権限の正規化: ディレクトリ 755 / ファイル 644 (公式の要求)
 find build -type d -exec chmod 755 {} +
 find build -type f -exec chmod 644 {} +
+# V5c: entryPoint の 1 つ目に使うコマンド(build/bin/opentelemetry-instrument)は実行ファイルなので 755 (公式: 実行ファイルは 755)
+if [ -d build/bin ]; then
+  chmod 755 build/bin/*
+fi
 
 echo "OK: $(du -sh build | cut -f1) bundled into runtime-code/build/"

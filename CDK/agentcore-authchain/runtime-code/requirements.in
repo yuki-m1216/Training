@@ -18,3 +18,11 @@ httpx==0.28.1
 # 2026-10-25 ユーザー決定で公開から 1 週間超の 1.61.1(PyPI provenance: strands-agents/harness-sdk の release-python.yml、OSV 該当なし)。
 # mcp<2.2,>=1.23 を要求するので mcp 1.30.0 のまま入る
 strands-agents==1.61.1
+# V5c: ADOT(AWS Distro for OpenTelemetry)。Runtime でエージェントのスパンを CloudWatch へ送る公式の手段で、
+# entryPoint を ['opentelemetry-instrument', 'agent.py'] にして起動する(公式 runtime-get-started-code-deploy-python)。
+# 2026-11-15 確認: 最新 0.22.0(PyPI 2026-10-30 公開、provenance: aws-observability/aws-otel-python-instrumentation の
+# release-build.yml、OSV 該当なし)。boto3 は bedrock-agentcore 経由で入っている。
+# [逸脱・検証ブランチ限定] 0.22.0 は opentelemetry-api == 1.45.1 を厳密に要求するため、a7f7813 で上げた 1.45.2
+# (GHSA-mf5v-w3w3-f6cg の修正版)から 1.45.1 に戻る。上流の追随(Issue #975 / PR #961)が出たら ADOT を上げて解消する。
+# それまで main に入れない(2026-11-15 ユーザー決定。検証ログ_V5 V5c-0)
+aws-opentelemetry-distro==0.22.0

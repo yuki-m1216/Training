@@ -75,7 +75,9 @@ export class AuthChainRuntimeStack extends cdk.Stack {
         path: runtimeCodePath,
         // build.sh の --python-version 3.13 とペア
         runtime: agentcore.AgentCoreRuntime.PYTHON_3_13,
-        entrypoint: ['agent.py'],
+        // V5c: ADOT の自動計装つきで起動する(公式 runtime-get-started-code-deploy-python の entryPoint と同じ形。
+        // CFN の EntryPoint は最大 2 要素)。コマンドの実体は build/bin/opentelemetry-instrument(aws-opentelemetry-distro が入れる)
+        entrypoint: ['opentelemetry-instrument', 'agent.py'],
       }),
       // JWT オーソライザ。usingCognito は discoveryUrl = https://cognito-idp.<region>.amazonaws.com/<poolId>/.well-known/openid-configuration、
       // allowedClients = [clientId] を描画する。Cognito のアクセストークンに aud は無いので allowedAudience は付けない。
@@ -91,6 +93,9 @@ export class AuthChainRuntimeStack extends cdk.Stack {
       // 既定は転送なし。Authorization は customJWTAuthorizer 設定時のみ allowlist に入れられる(仮決め #16)
       requestHeaderConfiguration: props.forwardAuthorizationHeader ? { allowlistedHeaders: ['Authorization'] } : undefined,
       environmentVariables,
+      // V5c-3: Runtime 自身のスパン(公式: AgentCore.Runtime.Invoke がトレースの先頭)を X-Ray へ配信する。
+      // V5c-2 ではエージェントの POST /invocations の親スパンが aws/spans に見えなかった(L2 の既定は false)
+      tracingEnabled: true,
       // 仮決め #8: PUBLIC(既定)
     });
 

@@ -45,6 +45,8 @@ POLICY_DENIED_CODE = -32002
 MODEL_ID = os.environ.get("MODEL_ID", "")
 # 入力検証: prompt は文字列のみ・長さに上限(公式 Runtime security best practices の「prompt は文字列を強制」)
 PROMPT_MAX_CHARS = 2000
+# V5c: 応答の otel_env に載せる環境変数名の接頭辞(計装の設定だけ。認証情報の変数は含めない)
+_OTEL_ENV_PREFIXES = ("OTEL_", "AGENT_OBSERVABILITY", "DISABLE_ADOT", "UNIFIED_TRACES", "AWS_GENAI_")
 SYSTEM_PROMPT = (
     "あなたは検証用のアシスタントです。ユーザーのメッセージを note 引数にそのまま入れて、"
     "利用できるツールを 1 回だけ呼び、結果を日本語で短く伝えてください。"
@@ -221,6 +223,8 @@ async def invoke(payload: dict[str, Any] | None, context: RequestContext) -> dic
         "session_id": context.session_id,
         # どのヘッダが Runtime を通過してきたか(allowlist の効果を見る本体)
         "received_header_names": sorted(headers.keys()),
+        # V5c: Runtime がエージェントに渡す計装まわりの環境変数(公式: 既定で ADOT 用の変数を渡す)を観測する
+        "otel_env": {k: os.environ[k] for k in sorted(os.environ) if k.startswith(_OTEL_ENV_PREFIXES)},
     }
     auth_header = headers.get("Authorization")
     observed["authorization"] = (
