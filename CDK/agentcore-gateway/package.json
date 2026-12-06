@@ -16,18 +16,21 @@
     "@types/jest": "^30",
     "@types/node": "^24.10.1",
     "jest": "^30",
-    "aws-cdk": "2.1133.0",
+    "aws-cdk": "2.1149.0",
     "tsx": "^4.23.0",
     "typescript": "~7.0.2"
   },
   "dependencies": {
-    "aws-cdk-lib": "^2.273.0",
+    "aws-cdk-lib": "^2.278.0",
     "constructs": "^10.5.0"
   },
   "overrides": {
     "js-yaml@3": "~3.15.2",
     "brace-expansion@1": "~1.1.21",
     "brace-expansion@2": "~2.1.7",
-    "brace-expansion@5": "~5.0.9"
+    "brace-expansion@5": "~5.0.9",
+    "cross-spawn@7": "~7.1.2",
+    "minimatch@9": "~11.0.10",
+    "glob@10": "~14.0.7"
   }
 }

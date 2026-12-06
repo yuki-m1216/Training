@@ -30,7 +30,8 @@
     "browserslist@4": "~4.28.7",
     "source-map-js@1": "~1.2.2",
     "follow-redirects@1": "~1.16.2",
-    "minimatch@10": "~11.0.5"
+    "minimatch@10": "~11.0.10",
+    "cross-spawn@7": "~7.1.2"
   },
   "devDependencies": {
     "@eslint/js": "^9.33.0",
